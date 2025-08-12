@@ -1,5 +1,6 @@
 from models import Owners, session #Need the Users model to create and search for users
 #need the sesssion to add users to our db
+from sqlalchemy.exc import IntegrityError
 
 
 
@@ -66,6 +67,10 @@ def register(owners_data):
         session.commit()
         print("Registration successful!")
         return new_owner
+    except IntegrityError:
+        print("Email already exists. Please try a different email.")
+        session.rollback()
+        return None
     except Exception as e:
         print(f"Registration failed: {e}")
         return  

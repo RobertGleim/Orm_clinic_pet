@@ -32,17 +32,8 @@ from models import Pets, session
 
 def view_pets(current_user):
     print(f"---------- {current_user.name}'s Pets ----------")
-    pets = session.query(Pets).filter_by(owner_id=current_user.id).all()
-    if pets:
-        for pet in pets:
-            print(f"""
-    Pet Name: {pet.name}
-    Species: {pet.species}
-    Breed: {pet.breed}
-    Age: {pet.age}
-    """)
-    else:
-        print("No pets found for this owner.")
+    for pet in current_user.pets:
+        pet.display()
         
         
 def create_pet(current_user):
@@ -50,9 +41,11 @@ def create_pet(current_user):
     species = input("Enter pet's Species: ")
     breed = input("Enter pet's Breed: ")
     age = input("Enter pet's Age: ")
-    owner_id = current_user.id
+    
+    
     
     new_pet = Pets(name=name, species=species, age=age, breed=breed, owner_id=current_user.id)
+    # Set the owner_id for the new pet
     session.add(new_pet)
     session.commit()
     

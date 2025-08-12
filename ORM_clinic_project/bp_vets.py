@@ -13,26 +13,7 @@ from datetime import datetime
 #Create the Appointment() (remind you'll need the pet id and the vet id)
 
 
-def create_vet  (current_user):
-    print("Please fill in the following information:")
-    name = input("Enter your name: ")
-    email = input("Enter your email: ")
-    speciaslization = input("Enter your specialization: ")
-    vet_data = {
-        "name": name,
-        "email": email,
-        "specialization": speciaslization
-    }
-    try:
-        new_vet = Vets(**vet_data)
-        session.add(new_vet)
-        session.commit()
-        print("Registration successful!")
-        return new_vet
-    except Exception as e:
-        print(f"Registration failed: {e}")
-        return
-    
+
     
 vet1 = Vets(name="Dr. Dizzy", specialization="Anesthesiologist", email="dylank@clinic.com")
 vet2 = Vets(name="Dr. James Brown", specialization="Surgery", email="james.brown@clinic.com")

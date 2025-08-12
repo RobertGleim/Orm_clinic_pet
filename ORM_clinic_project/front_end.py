@@ -2,9 +2,9 @@
 from bp_owner import view_profile, update_profile, delete_profile
 from bp_auth import login, register
 from bp_pets import view_pets, create_pet, update_pet, delete_pet
-from models import Owners, Vets, Pets, Appointments, session
+from models import Owners, Pets, Appointments, session
 from bp_appointments import create_appointment
-from bp_vets import create_vet
+
 
 
 def welcome_menu():
@@ -14,8 +14,7 @@ def welcome_menu():
 --------- Welcome to Pet Clinic --------
         1.) Login
         2.) Register
-        3.) Add a vet
-        4.)view vets
+        
         
        
 """)
@@ -29,17 +28,7 @@ def welcome_menu():
             current_user = register(current_user)
             if current_user:
                 return current_user
-        elif choice == '3':
-            create_vet(current_user)
-            print("")
-        elif choice == '4':
-            vets = session.query(Vets).all()
-            if not vets:
-                print("No vets available.")
-            else:
-                print("Available Vets:")
-                for vet in vets:
-                    print(f"Name: {vet.name}, Email: {vet.email}, Specialization: {vet.specialization}")    
+       
         elif choice == 'quit':
             return
         else:
@@ -61,11 +50,8 @@ def owner_menu(current_user):
             current_user=update_profile(current_user)
             
         elif choice == '3':
-            is_deleted = 1
-            delete_profile(current_user)
-            if is_deleted:
-                current_user = None  
-                return welcome_menu()
+            current_user = delete_profile(current_user)
+            return current_user  # Return to main menu after deletion
             
         elif choice == '4':
             return 
@@ -131,7 +117,7 @@ def main():
     #you want to test something.
     
     if current_user:
-        while True:
+        while True and current_user:
             print("""
         --------- Pet Clinic --------
         1.) Manage Profile
@@ -140,13 +126,15 @@ def main():
         """)
             choice = input("choose 1-3: ")
             if choice == '1':
-                owner_menu(current_user)
+                current_user == owner_menu(current_user)
             elif choice == '2':
                 pets_menu(current_user)
             elif choice == '3':
                 appointments_menu(current_user)
             else:
                 print("Invalid Selection.")
+        print("Thank you for using the Pet Clinic System. Goodbye!")
+    
     
 main()
     

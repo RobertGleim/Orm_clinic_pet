@@ -22,6 +22,15 @@ class Owners(Base):
     # Relationship to pets (one-to-many)
     pets: Mapped[list["Pets"]] = relationship("Pets", back_populates="owner")
     
+    def display(self):
+        print(f"""Owner ID: {self.id}, 
+              Name: {self.name}, 
+              Email: {self.email}, 
+              Phone: {self.phone}
+              password: {self.password}
+              Pets: {[pet.name for pet in self.pets]}
+              """)  
+    
     
 
 
@@ -40,6 +49,15 @@ class Pets(Base):
     owner: Mapped["Owners"] = relationship("Owners", back_populates="pets")
     appointments: Mapped[list["Appointments"]] = relationship("Appointments", back_populates="pet")
     
+    def display(self):
+        print(f"""Pet ID: {self.id}, 
+              Name: {self.name}, 
+              Species: {self.species}, 
+              Breed: {self.breed}, 
+              Age: {self.age}, 
+              Owner ID: {self.owner_id}
+              """)
+    
     
 
 
@@ -54,6 +72,13 @@ class Vets(Base):
     
     # Relationships
     appointments: Mapped[list["Appointments"]] = relationship("Appointments", back_populates="vet", )
+    
+def display(self):
+        print(f"""Vet ID: {self.id}, 
+              Name: {self.name}, 
+              Specialization: {self.specialization}, 
+              Email: {self.email}
+              """)
     
     
 
@@ -73,17 +98,17 @@ class Appointments(Base):
     pet: Mapped["Pets"] = relationship("Pets", back_populates="appointments")
     vet: Mapped["Vets"] = relationship("Vets", back_populates="appointments")
     
+# vet1 = Vets(name="Dr. Dizzy", specialization="Anesthesiologist", email="dylank@clinic.com")
+# vet2 = Vets(name="Dr. James Brown", specialization="Surgery", email="james.brown@clinic.com")
+# vet3 = Vets(name="Dr. Lisa Garcia", specialization="Dermatology", email="lisa.garcia@clinic.com")
+# vet4 = Vets(name="Dr. Emily Wilson", specialization="General", email="emily.wilson@clinic.com")
 
+# session.add_all([vet1,vet2,vet3,vet4])
+# session.commit()
 
 
 
 Base.metadata.create_all(engine)
 
-vet1 = Vets(name="Dr. Dizzy", specialization="Anesthesiologist", email="dylank@clinic.com")
-vet2 = Vets(name="Dr. James Brown", specialization="Surgery", email="james.brown@clinic.com")
-vet3 = Vets(name="Dr. Lisa Garcia", specialization="Dermatology", email="lisa.garcia@clinic.com")
-vet4 = Vets(name="Dr. Emily Wilson", specialization="General", email="emily.wilson@clinic.com")
 
-session.add_all([vet1,vet2,vet3,vet4])
-session.commit()
     

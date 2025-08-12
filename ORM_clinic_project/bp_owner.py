@@ -21,40 +21,41 @@ from models import Owners, session
 
 
 def view_profile(current_user):
-    owner = session.query(Owners).filter_by(id=current_user.id).first()
-    if owner:
-        print(f"Name: {owner.name}")
-        print(f"Email: {owner.email}")
-        print(f"Phone: {owner.phone}")
-        print(f"password: {owner.password}")
-        print(f"Pets: {[pet.name for pet in owner.pets]}")
+    if current_user:
+        current_user.display()
     else:
         print("User not found.")
         
 def update_profile(current_user):
-    owner = session.query(Owners).filter_by(id=current_user.id).first()
-    if owner:
+    current_user.display()
+    if current_user:
         print("======= Current Profile: =======")
-        view_profile(current_user)
         
+
         name = input("Enter new name (Press Enter to skip): ")
-        email = input("Enter new email (Press Enter to skip): ")
+        while True:
+            email = input("Enter new email (Press Enter to skip): ")
+            taken_email = session.query(Owners).filter_by(email=email).first()
+            if taken_email:
+                print("Email is already taken. Please try another email.")
+                continue
+            break
+
         phone = input("Enter new phone (Press Enter to skip): ")
         password = input("Enter new password (Press Enter to skip): ")
-        
-        
         if name:
-            owner.name = name
+            current_user.name = name
         if email:
-            owner.email = email
+            current_user.email = email
         if phone:
-            owner.phone = phone
+            current_user.phone = phone
         if password:
-            owner.password = password 
+            current_user.password = password 
          
         
         session.commit()
         print("Profile updated")
+        return current_user
     else:
         print("User not found.")
         
